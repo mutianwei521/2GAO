@@ -8,6 +8,16 @@ Tianwei Mu, Guangzhou Institute of Industrial Intelligence
 
 This system is a contrastive learning defect generation tool based on Stable Diffusion. It generates defects on defect-free images guided by defective samples, leveraging attention mechanism optimization and feature alignment.
 
+[![Paper](https://img.shields.io/badge/Paper-Waiting_for_Publishing-yellow)](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)
+[![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/release/python-3100/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
+---
+
+## 🔥 News
+- **[2026-02-09]** LeakAgent code is released! Now supports advanced sensor placement and boundary optimization.
+- **[2026-01-20]** Added support for spectral clustering-based network partitioning.
+
 **Results:**
 - [Google Drive](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view)
 - [/outputsResults](https://github.com/mutianwei521/2GAO/tree/main/outputsResults)
