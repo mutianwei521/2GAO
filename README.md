@@ -15,8 +15,8 @@ This system is a contrastive learning defect generation tool based on Stable Dif
 ---
 
 ## 🔥 News
-- **[2026-02-09]** LeakAgent code is released! Now supports advanced sensor placement and boundary optimization.
-- **[2026-01-20]** Added support for spectral clustering-based network partitioning.
+- **[2026-02-09]** A complete and reproducible program is now uploaded, containing core, batch process, ablation study.
+- **[2025-08-21]**  2-gao core code is released and results.
 
 **Results:**
 - [Google Drive](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view)
