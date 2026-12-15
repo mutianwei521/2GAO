@@ -1,0 +1,129 @@
+﻿1
+00:00:00,000 --> 00:00:03,800
+在同一张榛子图上，分三层添加孔洞、切痕和印痕。
+Add a hole, a cut and a print to one hazelnut on three separate layers.
+
+2
+00:00:03,800 --> 00:00:07,800
+双击 run_app.bat 启动软件，点击 Open image 选择正常底图。
+Double-click run_app.bat, then select Open image to load the base image.
+
+3
+00:00:07,800 --> 00:00:12,600
+点击 Layer reference 选择 hole/004.png，软件会自动读取 004_mask.png。
+Under Layer reference, select hole/004.png. Its mask loads automatically.
+
+4
+00:00:12,600 --> 00:00:16,280
+将画布下方的画笔半径调到 31 像素。
+Set the brush radius below the canvas to 31 pixels.
+
+5
+00:00:16,280 --> 00:00:20,480
+在榛子右上方单击，标出孔洞位置。右键可擦除。
+Click the upper right of the nut to mark the hole. Right-click to erase.
+
+6
+00:00:20,480 --> 00:00:24,560
+点击 Add defect 新建第二层，保留第一层的孔洞。
+Click Add defect. The hole stays on the first layer.
+
+7
+00:00:24,560 --> 00:00:28,480
+新层沿用上一张参考图。为第二层选择切痕图 cut/007.png。
+In Layer reference, choose cut/007.png for layer 2.
+
+8
+00:00:28,480 --> 00:00:34,000
+把半径调到 11 像素，按住左键斜向拖出切痕。
+Set the radius to 11 pixels. Drag diagonally to draw the cut.
+
+9
+00:00:34,000 --> 00:00:38,080
+撤销再重做，变化只发生在当前图层。
+Undo and redo the stroke. Only the active layer changes.
+
+10
+00:00:38,080 --> 00:00:42,280
+再次点击 Add defect，为第三层选择印痕图 print/001.png。
+Click Add defect again and select print/001.png for layer 3.
+
+11
+00:00:42,280 --> 00:00:47,880
+把半径调到 20 像素，在左侧画出印痕，避开前两处缺陷。
+Set a 20-pixel radius and draw the print on the left, away from the other defects.
+
+12
+00:00:47,880 --> 00:00:52,200
+点击 Paste，检查三处缺陷的位置和外观。
+Select Paste to check the position and appearance of all three defects.
+
+13
+00:00:52,200 --> 00:00:56,200
+切换到 Mask。白色表示实际贴入的范围。
+Select Mask. White pixels mark the actual pasted regions.
+
+14
+00:00:56,200 --> 00:01:01,000
+Strength 为 0 时只做粘贴。这里用 0.40 进行扩散细化。
+Set Strength to 0 for paste only. Here, 0.40 enables diffusion refinement.
+
+15
+00:01:01,000 --> 00:01:07,200
+点击 Generate，对三个图层一起做扩散细化。
+Click Generate to refine the three layers together.
+
+16
+00:01:07,200 --> 00:01:11,000
+按住 Hold for paste，查看细化前的切痕。
+Press and hold “Hold for paste” to see the cut before refinement.
+
+17
+00:01:11,000 --> 00:01:15,200
+松开按钮，选择第二层，在右下角对照参考图和生成结果。
+Release and select layer 2 to compare Reference and Result at bottom right.
+
+18
+00:01:15,200 --> 00:01:19,520
+点击 Save result，导出合成图、合并掩膜、各层掩膜和参数。
+Click Save result to export the image, combined mask, layer masks and settings.
+
+19
+00:01:19,520 --> 00:01:23,520
+点 Output folder 可查看文件。添加下一处缺陷前，请先保存当前版本。
+Use Output folder to find the files. Save before adding more defects.
+
+20
+00:01:23,520 --> 00:01:27,200
+右上角可切换界面语言，当前图层和参数都会保留。
+Use the language controls at the top right without losing layers or settings.
+
+21
+00:01:27,200 --> 00:01:31,920
+从启动页选择 PCB × 4，试用四层参考形状。
+On the start screen, select PCB × 4 to try four Stamp layers.
+
+22
+00:01:31,920 --> 00:01:36,720
+选择第三层，在电路板上单击，调整划痕位置。
+Select layer 3. Click the board to reposition the scratch.
+
+23
+00:01:36,720 --> 00:01:40,920
+点击 Preview，确认四处缺陷没有重叠。
+Click Preview to check that the four defects do not overlap.
+
+24
+00:01:40,920 --> 00:01:45,320
+细划痕容易变淡。这里把 Strength 降到 0.15。
+Fine scratches can fade. Here we lower Strength to 0.15.
+
+25
+00:01:45,320 --> 00:01:50,840
+点击 Generate，检查划痕和周围元件的细节。
+Click Generate and inspect the scratch and nearby components.
+
+26
+00:01:50,840 --> 00:01:55,160
+确认效果后保存。四处缺陷各有一张独立的掩膜。
+Save the result after inspection. Each of the four defects has its own mask.

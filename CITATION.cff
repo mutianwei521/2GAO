@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "To cite the 2GAO software, please use this record and specify the release you used."
+title: "2GAO Defect Studio"
+type: software
+authors:
+  - family-names: Mu
+    given-names: Tianwei
+    affiliation: Guangzhou Institute of Industrial Intelligence
+repository-code: "https://github.com/mutianwei521/2GAO"
+version: "studio-2026.12.15"
+date-released: 2026-12-15
+license: MIT
+keywords:
+  - industrial inspection
+  - anomaly generation
+  - defect synthesis
+  - image inpainting

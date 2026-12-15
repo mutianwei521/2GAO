@@ -1,381 +1,93 @@
-[English](README.md) | **中文**
+<div align="center">
 
-# 2-GAO：基于对比优化的工业缺陷生成系统（无微调）
+[English](README.md) · **简体中文**
 
-牟天蔚，广州工业智能研究院
+# 2GAO
 
-## 📋 系统概述
+### 双样本注意力引导优化生成 · Two-shot Generation with Attention-guided Optimization
 
-本系统是基于Stable Diffusion的对比学习缺陷生成工具。通过缺陷样本引导，在无缺陷图像上生成缺陷，利用注意力优化和特征对齐技术。
+**牟天蔚** · 广州工业智能研究院
 
-**结果展示:**
-- [Google Drive](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view)
-- [/outputsResults](https://github.com/mutianwei521/2GAO/tree/main/outputsResults)
+[**Windows 免安装版**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) · [**软件源码**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) · [**使用手册**](gao2/README_CN.md) · [**研究代码**](docs/RESEARCH_CN.md) · [**发布说明**](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)
 
-**原始图像数据链接 (放入对应文件夹即可）**
-- MVTec-AD dataset: [Google Drive](https://drive.google.com/file/d/1BZzy7apJ91cr33-_KG01_Qh-jAeN_zVg/view?usp=drive_link)
-- VISA dataset: [Google Drive](https://drive.google.com/file/d/1jaKbzgfHThh7AGqfYQvdphyZfxERbHmq/view?usp=drive_link)
-- Concrete crack dataset: [Google Drive](https://drive.google.com/file/d/1ysoPO7OU6GQm2tVTrXvRP0BKX236Aype/view?usp=drive_link)
+</div>
 
-### 🏗️ 网络架构
-![Overall Network Architecture](paper/2gao_03.png)
-*图：整体框架包含五个阶段：(1) VAE编码，(2) IoA对齐，(3) 前向扩散，(4) 注意力引导反向优化，以及 (5) 解码。*
+给定一张正常底图和一处带掩膜的参考缺陷，用户可以手绘缺陷形状，也可以直接放置参考图中的轮廓。每增加一层，就能换一种缺陷。**2GAO 缺陷合成工作台**可同时导出合成图、每层的掩膜和合并掩膜。
 
----
-### 🏗️ 结果展示
-![Result Show](paper/mvtec_qual_group1_1defect.png)
-*图：工业物体的原始图像、参考图像以及合成缺陷图像（2-GAO方法生成）综合对比：（a）瓶子，（b）电缆，（c）胶囊，（d）地毯。*
+## 🔥 News · 项目动态
+- **[2026-12-15]** 发布 [2GAO 缺陷合成工作台](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)，支持中英文切换，提供三层和四层可编辑示例，以及[中文界面](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4)与[英文界面](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4)两版演示。
+- **[2026-02-09]** 上传完整复现程序，包括核心代码、批量处理和消融实验。
+- **[2025-08-21]** 发布 2-GAO 核心代码和实验结果。
 
-## 🔧 系统要求
+## 操作演示
 
-### 硬件
-- **GPU**: NVIDIA GPU（推荐8GB+显存）
-- **RAM**: 16GB+
-- **存储**: 10GB+可用空间
+[![中文界面完整演示，带中英双语字幕。从榛子上手绘三种缺陷、对比粘贴与细化结果，到在电路板上放置四种缺陷。](media/full-zh.webp)](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4)
 
-### 软件
-- **操作系统**: Windows 10/11, Linux, macOS
-- **Python**: 3.8–3.11（推荐3.10）
-- **CUDA**: 11.8+（GPU加速）
+**全长 1 分 55 秒** · 上方为原速循环演示，点击画面可下载 1080p MP4。两版视频均为无声录屏，画面内含中英文双字幕。
 
----
+| 软件界面 | 完整视频 | 独立字幕 |
+| :-- | :-- | :-- |
+| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
+| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
 
-## 📦 安装
+**00:12** 手绘孔洞 · **00:20** 逐层添加切痕和印痕 · **00:47** 预览与细化 · **01:07** 对比与保存 · **01:27** 电路板四层放置
 
-### 1. 克隆仓库
-```bash
-git clone https://github.com/mutianwei521/2GAO.git
-cd 2GAO
-```
+## 试做一张多缺陷图
 
-### 2. 创建虚拟环境
-```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-```
+| 下载 | 如何启动 | 可用功能 |
+| :-- | :-- | :-- |
+| [Windows x64 免安装版](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) | 完整解压，双击 `2GAO-Studio.exe`。 | 可离线编辑、纯粘贴和导出，无需安装 Python 或使用显卡。 |
+| [工作台源码版](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) | 使用带 Tk 的 Python 3.11，详见[安装说明](gao2/README_CN.md)。 | 包含全部编辑功能，另可加载本地模型进行扩散细化。 |
 
-### 3. 安装依赖
-```bash
-# Windows（推荐）:
-pip install -r requirements_windows.txt
+1. 选择 **中文**，打开 **榛子示例 · 3 层** 或 **电路板示例 · 4 层**。两个版本均附带[示例图像和掩膜](examples/studio)。
+2. 修改已有图层，或按 **Ctrl+N** 添加一层并更换参考缺陷。切换 **粘贴预览** 和 **掩膜** 核对位置。如有重叠，请先调整图层。
+3. 点击 **生成图像**，再点击 **保存结果**。源码版的 **重绘强度** 设为 **0** 时只做粘贴。[配置本地模型](gao2/README_CN.md)后，设为 **0.40** 即可体验视频中的扩散细化。
 
-# Linux/macOS:
-pip install -r requirements.txt
-```
+<details>
+<summary><strong>从源码启动并检查两套示例</strong></summary>
 
-### 4. 验证安装
-```bash
-python -c "import torch; print('PyTorch:', torch.__version__)"
-python -c "import diffusers; print('Diffusers:', diffusers.__version__)"
-```
-
----
-
-## 📁 项目结构
-
-```
-2GAO/
-├── main_contrastive.py              # 主入口
-├── contrastive_defect_generator.py  # 核心生成器
-├── smart_prompt_generator.py        # 智能提示生成器
-├── attention_heatmap_extractor.py   # 注意力提取器
-├── run_ablation.py                  # 消融实验运行器
-├── requirements.txt                 # Linux依赖
-├── requirements_windows.txt         # Windows依赖
-├── batch_generate_mvtec.py          # MVTec数据集批量
-├── batch_generate_visa.py           # VISA数据集批量
-├── batch_generate_concrete.py       # Concrete数据集批量
-├── batch_generate_custom.py         # 自定义数据集批量
-├── test/
-│   ├── quick_test_mvtec.py          # MVTec快速测试
-│   ├── quick_test_visa.py           # VISA快速测试
-│   ├── quick_test_concrete.py       # Concrete快速测试
-│   ├── evaluate_visa_metrics.py     # VISA评估
-│   ├── evaluate_concrete_metrics.py # Concrete评估
-│   └── evaluate_mvtec_metrics.py    # MVTec评估
-├── visaImages/                      # VISA数据集图像
-├── concreteImages/                  # Concrete数据集图像
-├── mvtecImages/                     # MVTec数据集图像
-├── outputs_visa/                    # VISA输出目录
-├── outputs_concrete/                # Concrete输出目录
-└── outputs_mvtec/                   # MVTec输出目录
-```
-
----
-
-## 🚀 主程序
-
-### main_contrastive.py
-单图像缺陷生成的主入口。
+在带 Tk 的独立 Python 3.11 环境中，进入解压后的源码目录或仓库根目录，依次运行下列命令。
 
 ```bash
-python main_contrastive.py \
-    --prompt "bottle crack" \
-    --good-dir "images/good" \
-    --bad-dir "images/bad" \
-    --output-dir "outputs" \
-    --num-inference-steps 100 \
-    --r 0.25 \
-    --enable-feature-alignment \
-    --save-attention-heatmaps
+python -m pip install -r gao2/requirements.txt
+python -m unittest discover -s gao2/tests -v
+python studio_demo.py
+python -m gao2.app
 ```
 
-### contrastive_defect_generator.py
-核心生成器模块（由main_contrastive.py导入）。
+Windows 安装依赖后也可直接双击 [run_app.bat](run_app.bat)。工作台源码包已包含两套示例，使用软件无需下载历史实验归档。
 
-### attention_heatmap_extractor.py
-提取并可视化注意力热图。
+</details>
 
-### smart_prompt_generator.py
-根据图像内容生成优化的提示词。
+## 固定缺陷位置后，扩散细化改变了什么？
 
----
+| 示例 | 正常底图 | 纯粘贴 | 扩散细化 | 放置掩膜 |
+| :-- | :--: | :--: | :--: | :--: |
+| **榛子**<br>手绘 3 层 | ![正常榛子](media/results/hazelnut/input.png) | ![粘贴孔洞、切痕与印痕](media/results/hazelnut/paste.png) | ![三层联合细化](media/results/hazelnut/refined.png) | ![三层掩膜并集](media/results/hazelnut/mask.png) |
+| **电路板**<br>参考形状 4 层 | ![正常电路板](media/results/pcb4/input.png) | ![粘贴四种缺陷](media/results/pcb4/paste.png) | ![电路板四层联合细化](media/results/pcb4/refined.png) | ![四层掩膜并集](media/results/pcb4/mask.png) |
 
-## 🔬 快速测试程序
+每一行的粘贴和细化共用同一套放置方案。在 512 × 512 画布上，白色区域对应实际贴入的掩膜，榛子共 **9,563 像素**，电路板共 **6,307 像素**。扩散细化还可能调整边缘附近的纹理。仅凭这两组图无法判断真实缺陷检测性能是否提高。
 
-### test/quick_test_mvtec.py
-MVTec数据集快速测试。
-```bash
-python test/quick_test_mvtec.py --category bottle --num-defects 2
-```
-参数:
-- `--category`: MVTec分类（bottle, cable, capsule等）
-- `--num-defects`: 缺陷数量（1-4）
+配置本地修复模型后，运行 `python studio_demo.py --refine` 即可[复现这两组对照](studio_demo.py)。脚本固定随机种子为 1，重绘强度为 0.40，结构保持比例为 0.50，采用 50 步调度，同时检查两种输出的掩膜是否一致，以及允许重绘区域外的像素是否保持不变。
 
-### test/quick_test_visa.py
-VISA数据集快速测试。
-```bash
-python test/quick_test_visa.py --category candle --num-defects 2
-```
-参数:
-- `--category`: VISA分类（candle, capsules, cashew等）
-- `--num-defects`: 缺陷数量（1-4）
+## 研究方法与实验
 
-### test/quick_test_concrete.py
-Concrete裂缝数据集快速测试。
-```bash
-python test/quick_test_concrete.py --category CFD --num-defects 2
-```
-参数:
-- `--category`: Concrete分类（CFD, CRACK500, DeepCrack等）
-- `--num-defects`: 缺陷数量（1-4）
+**[2-GAO: Spatial-Semantic Consistent Industrial Defect Synthesis via Training-Free Latent Optimization](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)** · 原稿保存在 Google Drive，访问可能需要权限。
 
----
+![原版 2-GAO 网络结构，含图像编码、几何对齐、注意力引导反向扩散与解码](paper/2gao_03.png)
 
-## 📦 批量生成程序
+[原版实验](main_contrastive.py)研究参考缺陷对齐与注意力引导如何影响缺陷迁移。[工作台](gao2/core.py)让缺陷纹理与掩膜同步变换，在同一张正常底图上合并各层，再按需做局部扩散修复。研究代码另提供注意力引导的潜变量更新选项，桌面示例默认关闭这一选项。
 
-### batch_generate_mvtec.py
-MVTec数据集批量生成（15个分类）。
-```bash
-python batch_generate_mvtec.py \
-    --mvtec-dir "mvtecImages" \
-    --output-dir "outputs_mvtec" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-MVTec分类: bottle, cable, capsule, carpet, grid, hazelnut, leather, metal_nut, pill, screw, tile, toothbrush, transistor, wood, zipper
+| 资源 | 入口 |
+| :-- | :-- |
+| 复现实验 | [安装和批量生成](docs/RESEARCH_CN.md) · [参数说明](PARAMETERS_CN.md) · [自定义数据集](CUSTOM_DATASET_CN.md) |
+| 运行与评估 | [消融实验](run_ablation.py) · [评估脚本](test) · [仓库结果](outputsResults) · [Google Drive 结果压缩包](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view) |
+| 原研究生成图 | [MVTec AD 第 1 组](paper/mvtec_qual_group1_1defect.png) · [第 2 组](paper/mvtec_qual_group2_1defect.png) · [第 3 组](paper/mvtec_qual_group3_1defect.png) · [第 4 组](paper/mvtec_qual_group4_1defect.png) |
+| 公开数据来源 | [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [VisA](https://registry.opendata.aws/visa/) |
+| 原 Google Drive 数据链接，访问可能需要权限 | [MVTec AD](https://drive.google.com/file/d/1BZzy7apJ91cr33-_KG01_Qh-jAeN_zVg/view?usp=drive_link) · [VisA](https://drive.google.com/file/d/1jaKbzgfHThh7AGqfYQvdphyZfxERbHmq/view?usp=drive_link) · [混凝土裂缝](https://drive.google.com/file/d/1ysoPO7OU6GQm2tVTrXvRP0BKX236Aype/view?usp=drive_link) |
 
-### batch_generate_visa.py
-VISA数据集批量生成（12个分类）。
-```bash
-python batch_generate_visa.py \
-    --visa-dir "visaImages" \
-    --output-dir "outputs_visa" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-VISA分类: candle, capsules, cashew, chewinggum, fryum, macaroni1, macaroni2, pcb1, pcb2, pcb3, pcb4, pipe_fryum
+## 致谢与许可
 
-### batch_generate_concrete.py
-Concrete裂缝数据集批量生成（8个分类）。
-```bash
-python batch_generate_concrete.py \
-    --concrete-dir "concreteImages" \
-    --output-dir "outputs_concrete" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-Concrete分类: CFD, CRACK500, DeepCrack, Eugen, Rissbilder, Volker, crack, cracktree200
+**2-GAO** 这一名称寄托了我们对深海三维视觉有限公司总经理高恩阳博士的敬意。感谢高博士对本研究的悉心指导和长期支持。[高恩阳博士肖像](paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg)
 
-### batch_generate_custom.py
-自定义数据集批量生成。详见 [CUSTOM_DATASET_CN.md](CUSTOM_DATASET_CN.md)。
-```bash
-python batch_generate_custom.py \
-    --config "config/custom_dataset.yaml" \
-    --output-dir "outputs_custom"
-```
-
----
-
-## 📊 评估程序
-
-### test/evaluate_visa_metrics.py
-评估VISA数据集生成结果。
-```bash
-python test/evaluate_visa_metrics.py \
-    --output-dir "outputs_visa" \
-    --save-csv
-```
-指标: I-AUC, I-F1, P-AUC, P-F1, PRO, IS, LPIPS  
-输出结构: `outputs_visa/{category}/defect_{N}/`
-
-### test/evaluate_concrete_metrics.py
-评估Concrete数据集生成结果。
-```bash
-python test/evaluate_concrete_metrics.py \
-    --output-dir "outputs_concrete" \
-    --save-csv
-```
-输出结构: `outputs_concrete/defect_{N}/{category}/`
-
-### test/evaluate_mvtec_metrics.py
-评估MVTec数据集生成结果。
-```bash
-python test/evaluate_mvtec_metrics.py \
-    --output-dir "outputs_mvtec" \
-    --save-csv
-```
-输出表格:
-- Table A1: 各分类IS/LPIPS
-- Table A2: 各场景指标（I-AUC, I-F1, P-AUC, P-F1, PRO）
-- Table A3: 详细的分类-缺陷指标
-
-输出结构: `outputs_mvtec/{category}/{1,2,3,4}/`
-
----
-
-## 🔬 消融实验（论文复现）
-
-### run_ablation.py
-复现论文第2.4节和附录中的消融实验。
-使用DAAM注意力提取生成注意力图和论文图表。
-
-```bash
-# 运行所有消融实验（生成图6-12）
-python run_ablation.py --mode all
-
-# 语义模糊性验证（图7）
-# 对比通用与具体提示词的注意力分布
-python run_ablation.py --mode semantic
-
-# 注意力引导验证（图8）
-# 对比有/无Focus Loss和Suppression Loss
-python run_ablation.py --mode attention
-
-# 潜空间纠缠验证（图9-11）
-# 多缺陷注意力解耦（2/3/4个缺陷）
-python run_ablation.py --mode entanglement
-
-# IoA对齐验证（图12）
-# 几何有效性：部分/无重叠校正
-python run_ablation.py --mode ioa
-
-# 超参数敏感性（图6）
-# IoA阈值、扩散步数、优化步数分析
-python run_ablation.py --mode hyperparameter
-
-# 仅打印表S2-S6
-python run_ablation.py --mode tables
-```
-
-**生成的图表：**
-- 图6：超参数敏感性分析（4个子图）
-- 图7：语义模糊性 - 通用vs具体提示词
-- 图8：注意力引导 - Focus/Suppression Loss效果
-- 图9-11：潜空间纠缠 - 多缺陷解耦
-- 图12：IoA对齐 - 几何有效性
-
-**消融组件（表S2）：**
-- **w/o Prompt Guidance**: 语义一致性（I-AUC: 75.63%）
-- **w/o Attention Guidance**: 空间精度（PRO: 75.64%）
-- **w/o Contrastive Loss**: 多缺陷解耦（PRO: 78.95%）
-- **w/o IoA Alignment**: 几何有效性（PRO: 82.34%）
-- **Full Model**: 全组件（I-AUC: 100%, PRO: 99.90%）
-
----
-
-## 📁 输出文件
-
-| 目录 | 内容 | 描述 |
-|------|------|------|
-| `feathered_blend/` | `*.png` | 最终融合图像（主要输出） |
-| `non_feathered_blend/` | `*.png` | 非羽化融合图像 |
-| `comparison_grid/` | `*.png` | 前后对比图 |
-| `combined_defect_masks/` | `*.png` | 生成的缺陷mask |
-| `defect_heatmaps/` | `*.png` | 缺陷概率热力图 |
-| `original_good/` | `*.png` | 源好图 |
-| `reference_bad/` | `*.png` | 源缺陷图 |
-
----
-
-## 📚 文档
-
-- [PARAMETERS_CN.md](PARAMETERS_CN.md) - 参数参考手册
-- [CUSTOM_DATASET_CN.md](CUSTOM_DATASET_CN.md) - 自定义数据集教程
-
----
-
-## 💡 示例
-
-### 完整VISA工作流
-```bash
-# 生成
-python batch_generate_visa.py \
-    --visa-dir "visaImages" \
-    --output-dir "outputs_visa" \
-    --num-samples 50
-
-# 评估
-python test/evaluate_visa_metrics.py \
-    --output-dir "outputs_visa" \
-    --save-csv
-```
-
-### 完整MVTec工作流
-```bash
-# 生成
-python batch_generate_mvtec.py \
-    --mvtec-dir "mvtecImages" \
-    --output-dir "outputs_mvtec" \
-    --num-samples 50
-
-# 评估
-python test/evaluate_mvtec_metrics.py \
-    --output-dir "outputs_mvtec" \
-    --save-csv
-```
-
----
-
-## 🎯 最佳实践
-
-1. **数据准备**: 确保掩码标注准确
-2. **从简单开始**: 先用默认参数，再微调
-3. **质量检查**: 使用 `--save-attention-heatmaps`
-4. **硬件平衡**: 根据GPU调整步数
-5. **评估结果**: 使用评估脚本获取指标
-
----
-
-## 📜 致谢
-
-本人对深海三维视觉有限公司的总经理高恩阳博士表达了深深的感激之情。正是他的宝贵指导和悉心指导，才使得这项研究得以开展。而“2-GAO”这一名称是对高（GAO）经理在计算机视觉领域所做出的贡献以及他对我们研究工作的持续支持的致敬。
-
-<img src="paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg" alt="GYN" width="25%"/>
-图: 高经理肖像.
-
----
-
-
-## 📜 许可证
-
-MIT License
-
-
-
-
-
-
+[项目代码 · MIT](LICENSE) · [数据与演示素材署名](DATA_LICENSES.md)。MVTec AD 示例及包含这些图像的演示录屏遵循 CC BY-NC-SA 4.0，VisA 示例遵循 CC BY 4.0。扩散权重需按模型提供方的许可另行获取。

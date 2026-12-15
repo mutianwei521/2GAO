@@ -1,388 +1,93 @@
-**English** | [中文](README_CN.md)
+<div align="center">
 
-# 2-GAO: Spatial-Semantic Consistent Industrial Defect Synthesis via Training-Free Latent Optimization
+**English** · [简体中文](README_CN.md)
 
-Tianwei Mu, Guangzhou Institute of Industrial Intelligence
+# 2GAO
 
-## 📋 System Overview
+### Two-shot Generation with Attention-guided Optimization
 
-This system is a contrastive learning defect generation tool based on Stable Diffusion. It generates defects on defect-free images guided by defective samples, leveraging attention mechanism optimization and feature alignment.
+**Tianwei Mu** · Guangzhou Institute of Industrial Intelligence
 
-[![Paper](https://img.shields.io/badge/Paper-Waiting_for_Publishing-yellow)](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)
-[![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/release/python-3100/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[**Windows x64**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) · [**Studio source**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) · [**User guide**](gao2/README.md) · [**Research code**](docs/RESEARCH.md) · [**Release notes**](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)
 
----
+</div>
+
+Start with a clean part and one annotated defect. Draw where the defect should appear or place its original shape. Add a different reference on each new layer. **2GAO Defect Studio** exports the synthetic image, a mask for every layer and their union.
 
 ## 🔥 News
+- **[2026-12-15]** [2GAO Defect Studio](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15) is available with a bilingual editor, editable three- and four-defect examples, and [English](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) and [Chinese](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) walkthroughs.
 - **[2026-02-09]** A complete and reproducible program is now uploaded, containing core, batch process, ablation study.
 - **[2025-08-21]**  2-gao core code is released and results.
 
-**Results:**
-- [Google Drive](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view)
-- [/outputsResults](https://github.com/mutianwei521/2GAO/tree/main/outputsResults)
+## Watch the workflow
 
-**Link to original image data (just place it in the corresponding folder)**
-- MVTec-AD dataset: [Google Drive](https://drive.google.com/file/d/1BZzy7apJ91cr33-_KG01_Qh-jAeN_zVg/view?usp=drive_link)
-- VISA dataset: [Google Drive](https://drive.google.com/file/d/1jaKbzgfHThh7AGqfYQvdphyZfxERbHmq/view?usp=drive_link)
-- Concrete crack dataset: [Google Drive](https://drive.google.com/file/d/1ysoPO7OU6GQm2tVTrXvRP0BKX236Aype/view?usp=drive_link)
+[![Full English interface demo with bilingual captions. The operator draws three defects on a hazelnut, compares the result with the paste, then places four defects on a circuit board.](media/full-en.webp)](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4)
 
-**Paper**
-- Waiting for publishing
+**1 min 55 s** · The full recording loops above. Select the image for the 1080p MP4. Both recordings are silent with English and Chinese captions.
 
-### 🏗️ Network Architecture
-![Overall Network Architecture](paper/2gao_03.png)
-*Figure: The overall framework consists of five stages: (1) VAE Encoding, (2) IoA Alignment, (3) Forward Diffusion, (4) Attention-Guided Reverse Optimization, and (5) Decoding.*
+| Interface | Full video | Subtitle file |
+| :-- | :-- | :-- |
+| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
+| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
 
----
-### 📊 Result Show
-![Result Show](paper/mvtec_qual_group1_1defect.png)
-*Figure: Comprehensive comparison of original, reference, and synthetically defect images of 4 industrial object categories using 2-GAO: (a) bottle, (b) cable, (c) capsule, and (d) carpet.*
+**00:12** Draw a hole · **00:20** Add a cut and a print · **00:47** Inspect and refine · **01:07** Compare and export · **01:27** Place four PCB defects
 
----
-## 🔧 System Requirements
+## Try it on a real image
 
-### Hardware
-- **GPU**: NVIDIA GPU (8GB+ VRAM recommended)
-- **RAM**: 16GB+
-- **Storage**: 10GB+ free space
+| Package | Start here | What runs |
+| :-- | :-- | :-- |
+| [Windows x64 portable](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) | Extract the entire folder and open `2GAO-Studio.exe`. | Offline editing, direct paste and export. No Python installation or GPU required. |
+| [Studio source](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) | Use Python 3.11 with Tk. See the [setup guide](gao2/README.md). | All editing functions plus optional diffusion refinement using local model weights. |
 
-### Software
-- **OS**: Windows 10/11, Linux, macOS
-- **Python**: 3.8–3.11 (recommended 3.10)
-- **CUDA**: 11.8+ (for GPU acceleration)
+1. Select **EN** and open **Hazelnut × 3** or **PCB × 4**. Both packages include the [sample images and masks](examples/studio).
+2. Edit a layer, or press **Ctrl+N** and choose another reference. Use **Paste** and **Mask** to check the fitted regions. Resolve any overlaps before generating.
+3. Select **Generate** and **Save result**. With the source version, set **Strength** to **0** for direct paste or **0.40** to reproduce the refinement step shown in the video. [Model setup](gao2/README.md) is required for that step.
 
----
+<details>
+<summary><strong>Run the source and check both examples</strong></summary>
 
-## 📦 Installation
-
-### 1. Clone Repository
-```bash
-git clone https://github.com/mutianwei521/2GAO.git
-cd 2GAO
-```
-
-### 2. Create Virtual Environment
-```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
-# Windows (recommended):
-pip install -r requirements_windows.txt
-
-# Linux/macOS:
-pip install -r requirements.txt
-```
-
-### 4. Verify Installation
-```bash
-python -c "import torch; print('PyTorch:', torch.__version__)"
-python -c "import diffusers; print('Diffusers:', diffusers.__version__)"
-```
-
----
-
-## 📁 Project Structure
-
-```
-2GAO/
-├── main_contrastive.py              # Main entry
-├── contrastive_defect_generator.py  # Core generator
-├── smart_prompt_generator.py        # Smart prompt generator
-├── attention_heatmap_extractor.py   # Attention extractor
-├── run_ablation.py                  # Ablation study runner
-├── requirements.txt                 # Linux dependencies
-├── requirements_windows.txt         # Windows dependencies
-├── batch_generate_mvtec.py          # MVTec dataset batch
-├── batch_generate_visa.py           # VISA dataset batch
-├── batch_generate_concrete.py       # Concrete dataset batch
-├── batch_generate_custom.py         # Custom dataset batch
-├── test/
-│   ├── quick_test_mvtec.py          # MVTec quick test
-│   ├── quick_test_visa.py           # VISA quick test
-│   ├── quick_test_concrete.py       # Concrete quick test
-│   ├── evaluate_visa_metrics.py     # VISA evaluation
-│   ├── evaluate_concrete_metrics.py # Concrete evaluation
-│   └── evaluate_mvtec_metrics.py    # MVTec evaluation
-├── visaImages/                      # VISA dataset images
-├── concreteImages/                  # Concrete dataset images
-├── mvtecImages/                     # MVTec dataset images
-├── outputs_visa/                    # VISA output directory
-├── outputs_concrete/                # Concrete output directory
-└── outputs_mvtec/                   # MVTec output directory
-```
-
----
-
-## 🚀 Main Programs
-
-### main_contrastive.py
-Main entry point for single image defect generation.
+From the extracted source folder or repository root, in a clean Python 3.11 environment with Tk, run
 
 ```bash
-python main_contrastive.py \
-    --prompt "bottle crack" \
-    --good-dir "images/good" \
-    --bad-dir "images/bad" \
-    --output-dir "outputs" \
-    --num-inference-steps 100 \
-    --r 0.25 \
-    --enable-feature-alignment \
-    --save-attention-heatmaps
+python -m pip install -r gao2/requirements.txt
+python -m unittest discover -s gao2/tests -v
+python studio_demo.py
+python -m gao2.app
 ```
 
-### contrastive_defect_generator.py
-Core generator module (imported by main_contrastive.py).
+On Windows, [run_app.bat](run_app.bat) launches the editor after setup. The small source download includes both examples and avoids downloading the historical experiment archive.
 
-### attention_heatmap_extractor.py
-Extracts and visualizes attention heatmaps.
+</details>
 
-### smart_prompt_generator.py
-Generates optimized prompts based on image content.
+## What changes when the same placements are refined?
 
----
+| Example | Clean image | Direct paste | Diffusion refinement | Placement mask |
+| :-- | :--: | :--: | :--: | :--: |
+| **Hazelnut**<br>3 brush layers | ![Clean hazelnut](media/results/hazelnut/input.png) | ![Pasted hole, cut and print](media/results/hazelnut/paste.png) | ![Jointly refined hazelnut](media/results/hazelnut/refined.png) | ![Union of three regions](media/results/hazelnut/mask.png) |
+| **PCB**<br>4 reference shapes | ![Clean circuit board](media/results/pcb4/input.png) | ![Four pasted defects](media/results/pcb4/paste.png) | ![Jointly refined PCB](media/results/pcb4/refined.png) | ![Union of four regions](media/results/pcb4/mask.png) |
 
-## 🔬 Quick Test Programs
+Each pair starts from one placement plan. The white pixels mark the transferred regions, which cover **9,563 pixels** on the hazelnut and **6,307 pixels** on the PCB at 512 × 512. Refinement can also change the narrow margin around each region. The placement masks alone cannot establish that a detector will improve on real defects.
 
-### test/quick_test_mvtec.py
-MVTec dataset quick test.
-```bash
-python test/quick_test_mvtec.py --category bottle --num-defects 2
-```
-Parameters:
-- `--category`: MVTec category (bottle, cable, capsule, etc.)
-- `--num-defects`: Number of defects (1-4)
+[Reproduce these rows](studio_demo.py) with `python studio_demo.py --refine` after configuring the local inpainting model. The script fixes the seed at 1, uses strength 0.40 and anchor 0.50 on a 50-step schedule, and checks mask equality and unchanged pixels outside the editing region.
 
-### test/quick_test_visa.py
-VISA dataset quick test.
-```bash
-python test/quick_test_visa.py --category candle --num-defects 2
-```
-Parameters:
-- `--category`: VISA category (candle, capsules, cashew, etc.)
-- `--num-defects`: Number of defects (1-4)
+## Research
 
-### test/quick_test_concrete.py
-Concrete crack dataset quick test.
-```bash
-python test/quick_test_concrete.py --category CFD --num-defects 2
-```
-Parameters:
-- `--category`: Concrete category (CFD, CRACK500, DeepCrack, etc.)
-- `--num-defects`: Number of defects (1-4)
+**[2-GAO: Spatial-Semantic Consistent Industrial Defect Synthesis via Training-Free Latent Optimization](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)** · Original manuscript on Google Drive, access may be required.
 
----
+![Original 2-GAO architecture with image encoding, geometry alignment, attention-guided reverse diffusion and decoding](paper/2gao_03.png)
 
-## 📦 Batch Generation Programs
+The [original experiments](main_contrastive.py) study how reference alignment and attention guidance affect defect transfer. In [Studio](gao2/core.py), a reference and its mask move together. The editor combines all layers on the clean image before optional local inpainting. The attention-guided latent update is a separate research option and is off in the desktop examples.
 
-### batch_generate_mvtec.py
-MVTec dataset batch generation (15 categories).
-```bash
-python batch_generate_mvtec.py \
-    --mvtec-dir "mvtecImages" \
-    --output-dir "outputs_mvtec" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-MVTec Categories: bottle, cable, capsule, carpet, grid, hazelnut, leather, metal_nut, pill, screw, tile, toothbrush, transistor, wood, zipper
+| Resource | Entry points |
+| :-- | :-- |
+| Research workflow | [Installation and batch generation](docs/RESEARCH.md) · [Parameters](PARAMETERS.md) · [Custom data](CUSTOM_DATASET.md) |
+| Experiments | [Ablations](run_ablation.py) · [Evaluation scripts](test) · [Archived results](outputsResults) · [Result archive on Drive](https://drive.google.com/file/d/1FEvOEMTT9A-Ykt7jTK17nSAblMLfGHZa/view) |
+| Qualitative results | [MVTec AD 1](paper/mvtec_qual_group1_1defect.png) · [2](paper/mvtec_qual_group2_1defect.png) · [3](paper/mvtec_qual_group3_1defect.png) · [4](paper/mvtec_qual_group4_1defect.png) |
+| Dataset sources | [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) · [VisA](https://registry.opendata.aws/visa/) |
+| Original Drive folders and archives, access may be required | [MVTec AD](https://drive.google.com/file/d/1BZzy7apJ91cr33-_KG01_Qh-jAeN_zVg/view?usp=drive_link) · [VisA](https://drive.google.com/file/d/1jaKbzgfHThh7AGqfYQvdphyZfxERbHmq/view?usp=drive_link) · [Concrete cracks](https://drive.google.com/file/d/1ysoPO7OU6GQm2tVTrXvRP0BKX236Aype/view?usp=drive_link) |
 
-### batch_generate_visa.py
-VISA dataset batch generation (12 categories).
-```bash
-python batch_generate_visa.py \
-    --visa-dir "visaImages" \
-    --output-dir "outputs_visa" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-VISA Categories: candle, capsules, cashew, chewinggum, fryum, macaroni1, macaroni2, pcb1, pcb2, pcb3, pcb4, pipe_fryum
+## Acknowledgements and licences
 
-### batch_generate_concrete.py
-Concrete crack dataset batch generation (8 categories).
-```bash
-python batch_generate_concrete.py \
-    --concrete-dir "concreteImages" \
-    --output-dir "outputs_concrete" \
-    --num-samples 50 \
-    --num-defects 1 2 3 4
-```
-Concrete Categories: CFD, CRACK500, DeepCrack, Eugen, Rissbilder, Volker, crack, cracktree200
+The name **2-GAO** honours Dr. Enyang Gao, General Manager of Deep-Sea 3D Vision Co., Ltd. We thank him for his mentorship and continued support of this research. [Portrait of Dr. Gao](paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg)
 
-### batch_generate_custom.py
-Custom dataset batch generation. See [CUSTOM_DATASET.md](CUSTOM_DATASET.md) for details.
-```bash
-python batch_generate_custom.py \
-    --config "config/custom_dataset.yaml" \
-    --output-dir "outputs_custom"
-```
-
----
-
-## 📊 Evaluation Programs
-
-### test/evaluate_visa_metrics.py
-Evaluate VISA dataset generation results.
-```bash
-python test/evaluate_visa_metrics.py \
-    --output-dir "outputs_visa" \
-    --save-csv
-```
-Metrics: I-AUC, I-F1, P-AUC, P-F1, PRO, IS, LPIPS  
-Output Structure: `outputs_visa/{category}/defect_{N}/`
-
-### test/evaluate_concrete_metrics.py
-Evaluate Concrete dataset generation results.
-```bash
-python test/evaluate_concrete_metrics.py \
-    --output-dir "outputs_concrete" \
-    --save-csv
-```
-Output Structure: `outputs_concrete/defect_{N}/{category}/`
-
-### test/evaluate_mvtec_metrics.py
-Evaluate MVTec dataset generation results.
-```bash
-python test/evaluate_mvtec_metrics.py \
-    --output-dir "outputs_mvtec" \
-    --save-csv
-```
-Output Tables:
-- Table A1: Category IS/LPIPS
-- Table A2: Scenario metrics (I-AUC, I-F1, P-AUC, P-F1, PRO)
-- Table A3: Detailed per-category per-defect metrics
-
-Output Structure: `outputs_mvtec/{category}/{1,2,3,4}/`
-
----
-
-## 🔬 Ablation Study (Paper Reproducibility)
-
-### run_ablation.py
-Reproduce ablation study experiments from Section 2.4 and Appendix. 
-Generates attention maps and figures using DAAM attention extraction.
-
-```bash
-# Run all ablation experiments (generates Figures 6-12)
-python run_ablation.py --mode all
-
-# Semantic Ambiguity Verification (Figure 7)
-# Compares generic vs specific prompts attention distribution
-python run_ablation.py --mode semantic
-
-# Attention Guidance Verification (Figure 8)
-# Compares with/without Focus Loss & Suppression Loss
-python run_ablation.py --mode attention
-
-# Latent Entanglement Verification (Figures 9-11)
-# Multi-defect attention disentanglement (2/3/4 defects)
-python run_ablation.py --mode entanglement
-
-# IoA Alignment Verification (Figure 12)
-# Geometric validity: partial/no overlap correction
-python run_ablation.py --mode ioa
-
-# Hyperparameter Sensitivity (Figure 6)
-# IoA threshold, diffusion steps, optimization steps
-python run_ablation.py --mode hyperparameter
-
-# Print Tables S2-S6 only
-python run_ablation.py --mode tables
-```
-
-**Generated Figures:**
-- Figure 6: Hyperparameter sensitivity analysis (4 subplots)
-- Figure 7: Semantic ambiguity - generic vs specific prompts
-- Figure 8: Attention guidance - Focus/Suppression Loss effect
-- Figures 9-11: Latent entanglement - multi-defect disentanglement
-- Figure 12: IoA alignment - geometric validity
-
-**Ablation Components (Table S2):**
-- **w/o Prompt Guidance**: Semantic consistency (I-AUC: 75.63%)
-- **w/o Attention Guidance**: Spatial precision (PRO: 75.64%)
-- **w/o Contrastive Loss**: Multi-defect disentanglement (PRO: 78.95%)
-- **w/o IoA Alignment**: Geometric validity (PRO: 82.34%)
-- **Full Model**: All components (I-AUC: 100%, PRO: 99.90%)
-
----
-
-## 📁 Output Files
-
-| Directory | Content | Description |
-|-----------|---------|-------------|
-| `feathered_blend/` | `*.png` | Final blended images (main output) |
-| `non_feathered_blend/` | `*.png` | Non-feathered blended images |
-| `comparison_grid/` | `*.png` | Before/after comparison |
-| `combined_defect_masks/` | `*.png` | Generated defect masks |
-| `defect_heatmaps/` | `*.png` | Defect probability heatmaps |
-| `original_good/` | `*.png` | Source good images |
-| `reference_bad/` | `*.png` | Source defect images |
-
----
-
-## 📚 Documentation
-
-- [PARAMETERS.md](PARAMETERS.md) - Parameter reference guide
-- [CUSTOM_DATASET.md](CUSTOM_DATASET.md) - Custom dataset tutorial
-
----
-
-## 💡 Examples
-
-### Full VISA Workflow
-```bash
-# Generate
-python batch_generate_visa.py \
-    --visa-dir "visaImages" \
-    --output-dir "outputs_visa" \
-    --num-samples 50
-
-# Evaluate
-python test/evaluate_visa_metrics.py \
-    --output-dir "outputs_visa" \
-    --save-csv
-```
-
-### Full MVTec Workflow
-```bash
-# Generate
-python batch_generate_mvtec.py \
-    --mvtec-dir "mvtecImages" \
-    --output-dir "outputs_mvtec" \
-    --num-samples 50
-
-# Evaluate
-python test/evaluate_mvtec_metrics.py \
-    --output-dir "outputs_mvtec" \
-    --save-csv
-```
-
----
-
-## 🎯 Best Practices
-
-1. **Data Preparation**: Ensure accurate mask labeling
-2. **Start Simple**: Use defaults first, then fine-tune
-3. **Quality Check**: Use `--save-attention-heatmaps`
-4. **Hardware Balance**: Adjust steps based on GPU
-5. **Evaluate Results**: Use evaluation scripts for metrics
-
----
-
-## 📜 Acknowledgment
-
-The authors express deep gratitude to Dr. Enyang Gao, General Manager of Deep-Sea 3D Vision Co., Ltd., whose invaluable guidance and mentorship made this research possible. The name “2-GAO” serves as a tribute to Dr. Gao’s contributions to the field of computer vision and his continued support of our research endeavors.
-
-<img src="paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg" alt="GYN" width="25%"/>
-Figure: Dr.Gao's portrait.
-
----
-
-## 📜 License
-
-MIT License
+[Project code · MIT](LICENSE) · [Data and media credits](DATA_LICENSES.md). MVTec AD examples and combined demo recordings are shared under CC BY-NC-SA 4.0. VisA examples are shared under CC BY 4.0. Model weights are distributed separately by their providers.
