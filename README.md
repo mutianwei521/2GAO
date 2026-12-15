@@ -73,7 +73,7 @@ Each pair starts from one placement plan. The white pixels mark the transferred 
 
 ## Research
 
-**[2-GAO: Spatial-Semantic Consistent Industrial Defect Synthesis via Training-Free Latent Optimization](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)** · Original manuscript on Google Drive, access may be required.
+**Separating defect transfer from diffusion refinement for industrial anomaly localisation**
 
 ![Original 2-GAO architecture with image encoding, geometry alignment, attention-guided reverse diffusion and decoding](paper/2gao_03.png)
 
@@ -89,6 +89,11 @@ The [original experiments](main_contrastive.py) study how reference alignment an
 
 ## Acknowledgements and licences
 
-The name **2-GAO** honours Dr. Enyang Gao, General Manager of Deep-Sea 3D Vision Co., Ltd. We thank him for his mentorship and continued support of this research. [Portrait of Dr. Gao](paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg)
+The name **2-GAO** honours Dr. Enyang Gao, General Manager of Deep-Sea 3D Vision Co., Ltd. We thank him for his mentorship and continued support of this research.
+
+<p align="center">
+  <img src="paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg" alt="Dr. Enyang Gao" width="160"><br>
+  <em>Dr. Enyang Gao</em>
+</p>
 
 [Project code · MIT](LICENSE) · [Data and media credits](DATA_LICENSES.md). MVTec AD examples and combined demo recordings are shared under CC BY-NC-SA 4.0. VisA examples are shared under CC BY 4.0. Model weights are distributed separately by their providers.

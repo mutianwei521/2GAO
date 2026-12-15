@@ -73,7 +73,7 @@ Windows 安装依赖后也可直接双击 [run_app.bat](run_app.bat)。工作台
 
 ## 研究方法与实验
 
-**[2-GAO: Spatial-Semantic Consistent Industrial Defect Synthesis via Training-Free Latent Optimization](https://drive.google.com/file/d/1oZm9E2qCikHOpMeODedFsH2RQZxJ4bw8/view?usp=drive_link)** · 原稿保存在 Google Drive，访问可能需要权限。
+**Separating defect transfer from diffusion refinement for industrial anomaly localisation**
 
 ![原版 2-GAO 网络结构，含图像编码、几何对齐、注意力引导反向扩散与解码](paper/2gao_03.png)
 
@@ -89,6 +89,11 @@ Windows 安装依赖后也可直接双击 [run_app.bat](run_app.bat)。工作台
 
 ## 致谢与许可
 
-**2-GAO** 这一名称寄托了我们对深海三维视觉有限公司总经理高恩阳博士的敬意。感谢高博士对本研究的悉心指导和长期支持。[高恩阳博士肖像](paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg)
+**2-GAO** 这一名称寄托了我们对深海三维视觉有限公司总经理高恩阳博士的敬意。感谢高博士对本研究的悉心指导和长期支持。
+
+<p align="center">
+  <img src="paper/7d36d1c9cd551d9554675c3f3528f0c6.jpg" alt="高恩阳博士" width="160"><br>
+  <em>高恩阳博士</em>
+</p>
 
 [项目代码 · MIT](LICENSE) · [数据与演示素材署名](DATA_LICENSES.md)。MVTec AD 示例及包含这些图像的演示录屏遵循 CC BY-NC-SA 4.0，VisA 示例遵循 CC BY 4.0。扩散权重需按模型提供方的许可另行获取。
