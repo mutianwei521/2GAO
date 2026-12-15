@@ -8,27 +8,28 @@
 
 **Tianwei Mu** · Guangzhou Institute of Industrial Intelligence
 
-[**Windows x64**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) · [**Studio source**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) · [**User guide**](gao2/README.md) · [**Research code**](docs/RESEARCH.md) · [**Release notes**](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)
+[**Windows x64**](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Windows-x64.zip) · [**Studio source**](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Source.zip) · [**User guide**](gao2/README.md) · [**Research code**](docs/RESEARCH.md) · [**v0.01 release**](https://github.com/mutianwei521/2GAO/releases/tag/v0.01)
 
 </div>
 
 Start with a clean part and one annotated defect. Draw where the defect should appear or place its original shape. Add a different reference on each new layer. **2GAO Defect Studio** exports the synthetic image, a mask for every layer and their union.
 
 ## 🔥 News
+- **[2026-12-15]** The [v0.01 release](https://github.com/mutianwei521/2GAO/releases/tag/v0.01) includes versioned Windows and source packages with SHA-256 checksums.
 - **[2026-12-15]** [2GAO Defect Studio](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15) is available with a bilingual editor, editable three- and four-defect examples, and [English](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) and [Chinese](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) walkthroughs.
 - **[2026-02-09]** A complete and reproducible program is now uploaded, containing core, batch process, ablation study.
 - **[2025-08-21]**  2-gao core code is released and results.
 
 ## Watch the workflow
 
-[![Full English interface demo with bilingual captions. The operator draws three defects on a hazelnut, compares the result with the paste, then places four defects on a circuit board.](media/full-en.webp)](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4)
+[![Full English interface demo with bilingual captions. The operator draws three defects on a hazelnut, compares the result with the paste, then places four defects on a circuit board.](media/full-en.webp)](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-en.mp4)
 
 **1 min 55 s** · The full recording loops above. Select the image for the 1080p MP4. Both recordings are silent with English and Chinese captions.
 
 | Interface | Full video | Subtitle file |
 | :-- | :-- | :-- |
-| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
-| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
+| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
+| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
 
 **00:12** Draw a hole · **00:20** Add a cut and a print · **00:47** Inspect and refine · **01:07** Compare and export · **01:27** Place four PCB defects
 
@@ -36,8 +37,8 @@ Start with a clean part and one annotated defect. Draw where the defect should a
 
 | Package | Start here | What runs |
 | :-- | :-- | :-- |
-| [Windows x64 portable](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) | Extract the entire folder and open `2GAO-Studio.exe`. | Offline editing, direct paste and export. No Python installation or GPU required. |
-| [Studio source](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) | Use Python 3.11 with Tk. See the [setup guide](gao2/README.md). | All editing functions plus optional diffusion refinement using local model weights. |
+| [Windows x64 portable](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Windows-x64.zip) | Extract the entire folder and open `2GAO-Studio.exe`. | Offline editing, direct paste and export. No Python installation or GPU required. |
+| [Studio source](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Source.zip) | Use Python 3.11 with Tk. See the [setup guide](gao2/README.md). | All editing functions plus optional diffusion refinement using local model weights. |
 
 1. Select **EN** and open **Hazelnut × 3** or **PCB × 4**. Both packages include the [sample images and masks](examples/studio).
 2. Edit a layer, or press **Ctrl+N** and choose another reference. Use **Paste** and **Mask** to check the fitted regions. Resolve any overlaps before generating.

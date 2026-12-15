@@ -8,27 +8,28 @@
 
 **牟天蔚** · 广州工业智能研究院
 
-[**Windows 免安装版**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) · [**软件源码**](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) · [**使用手册**](gao2/README_CN.md) · [**研究代码**](docs/RESEARCH_CN.md) · [**发布说明**](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)
+[**Windows 免安装版**](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Windows-x64.zip) · [**软件源码**](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Source.zip) · [**使用手册**](gao2/README_CN.md) · [**研究代码**](docs/RESEARCH_CN.md) · [**v0.01 发布说明**](https://github.com/mutianwei521/2GAO/releases/tag/v0.01)
 
 </div>
 
 给定一张正常底图和一处带掩膜的参考缺陷，用户可以手绘缺陷形状，也可以直接放置参考图中的轮廓。每增加一层，就能换一种缺陷。**2GAO 缺陷合成工作台**可同时导出合成图、每层的掩膜和合并掩膜。
 
 ## 🔥 News · 项目动态
+- **[2026-12-15]** 发布 [v0.01 正式版](https://github.com/mutianwei521/2GAO/releases/tag/v0.01)，提供带版本号的 Windows 免安装包、源码包与 SHA-256 校验文件。
 - **[2026-12-15]** 发布 [2GAO 缺陷合成工作台](https://github.com/mutianwei521/2GAO/releases/tag/studio-2026.12.15)，支持中英文切换，提供三层和四层可编辑示例，以及[中文界面](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4)与[英文界面](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4)两版演示。
 - **[2026-02-09]** 上传完整复现程序，包括核心代码、批量处理和消融实验。
 - **[2025-08-21]** 发布 2-GAO 核心代码和实验结果。
 
 ## 操作演示
 
-[![中文界面完整演示，带中英双语字幕。从榛子上手绘三种缺陷、对比粘贴与细化结果，到在电路板上放置四种缺陷。](media/full-zh.webp)](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4)
+[![中文界面完整演示，带中英双语字幕。从榛子上手绘三种缺陷、对比粘贴与细化结果，到在电路板上放置四种缺陷。](media/full-zh.webp)](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-zh.mp4)
 
 **全长 1 分 55 秒** · 上方为原速循环演示，点击画面可下载 1080p MP4。两版视频均为无声录屏，画面内含中英文双字幕。
 
 | 软件界面 | 完整视频 | 独立字幕 |
 | :-- | :-- | :-- |
-| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
-| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
+| 中文 | [下载 MP4](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-zh.mp4) | [中文 + English](media/demo-zh.srt) |
+| English | [Download MP4](https://github.com/mutianwei521/2GAO/releases/download/v0.01/demo-en.mp4) | [English + 中文](media/demo-en.srt) |
 
 **00:12** 手绘孔洞 · **00:20** 逐层添加切痕和印痕 · **00:47** 预览与细化 · **01:07** 对比与保存 · **01:27** 电路板四层放置
 
@@ -36,8 +37,8 @@
 
 | 下载 | 如何启动 | 可用功能 |
 | :-- | :-- | :-- |
-| [Windows x64 免安装版](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Windows-x64.zip) | 完整解压，双击 `2GAO-Studio.exe`。 | 可离线编辑、纯粘贴和导出，无需安装 Python 或使用显卡。 |
-| [工作台源码版](https://github.com/mutianwei521/2GAO/releases/download/studio-2026.12.15/2GAO-Studio-Source.zip) | 使用带 Tk 的 Python 3.11，详见[安装说明](gao2/README_CN.md)。 | 包含全部编辑功能，另可加载本地模型进行扩散细化。 |
+| [Windows x64 免安装版](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Windows-x64.zip) | 完整解压，双击 `2GAO-Studio.exe`。 | 可离线编辑、纯粘贴和导出，无需安装 Python 或使用显卡。 |
+| [工作台源码版](https://github.com/mutianwei521/2GAO/releases/download/v0.01/2GAO-Studio-v0.01-Source.zip) | 使用带 Tk 的 Python 3.11，详见[安装说明](gao2/README_CN.md)。 | 包含全部编辑功能，另可加载本地模型进行扩散细化。 |
 
 1. 选择 **中文**，打开 **榛子示例 · 3 层** 或 **电路板示例 · 4 层**。两个版本均附带[示例图像和掩膜](examples/studio)。
 2. 修改已有图层，或按 **Ctrl+N** 添加一层并更换参考缺陷。切换 **粘贴预览** 和 **掩膜** 核对位置。如有重叠，请先调整图层。

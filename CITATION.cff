@@ -7,7 +7,7 @@ authors:
     given-names: Tianwei
     affiliation: Guangzhou Institute of Industrial Intelligence
 repository-code: "https://github.com/mutianwei521/2GAO"
-version: "studio-2026.12.15"
+version: "v0.01"
 date-released: 2026-12-15
 license: MIT
 keywords:
